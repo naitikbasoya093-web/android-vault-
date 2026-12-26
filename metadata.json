@@ -1,0 +1,6 @@
+{
+  "name": "Android Vault",
+  "description": "Encrypted Indian document vault with cloud account backup, PIN and biometric lock, liquid glass UI, iOS-style sliding dock, and cinematic intro animation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

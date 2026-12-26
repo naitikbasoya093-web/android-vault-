@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile for Android Vault cloud backup and optional linked phone number metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID owning this profile."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the vault header and profile."
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified account email from Google Sign-In."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Optional user-entered mobile number linked to this profile for easy identification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() on every update."
+        }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "VaultDocumentRecord": {
+      "title": "VaultDocumentRecord",
+      "description": "Cloud-backed Indian document record synced strictly per authenticated user so records restore after reinstalling the app.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "typeName": {
+          "type": "string",
+          "description": "IndianDocType enum name such as AADHAAR, PAN, DEBIT_CARD, CREDIT_CARD, BANK_PASSBOOK."
+        },
+        "title": {
+          "type": "string",
+          "description": "Document display title."
+        },
+        "holderName": {
+          "type": "string",
+          "description": "Full name on the document or card."
+        },
+        "primaryNumber": {
+          "type": "string",
+          "description": "Primary identifier (Aadhaar, PAN, Card, Account, Passport, or DL number)."
+        },
+        "secondaryInfo": {
+          "type": "string",
+          "description": "Secondary metadata such as bank name, IFSC, VID, father name, or RTO."
+        },
+        "extraInfo": {
+          "type": "string",
+          "description": "Extra metadata such as CVV hint, blood group, DOB, or MICR."
+        },
+        "issueDate": {
+          "type": "string",
+          "description": "Document issue date text."
+        },
+        "expiryDate": {
+          "type": "string",
+          "description": "Document expiry / validity date text."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Private user notes."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the document is starred as a favorite."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() on every update."
+        }
+      },
+      "required": ["userId", "typeName", "title", "holderName", "primaryNumber", "secondaryInfo", "extraInfo", "issueDate", "expiryDate", "notes", "favorite", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private user profile document."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/VaultDocumentRecord" },
+      "description": "Owner-only subcollection storing user's backed-up Indian document records."
+    }
+  }
+}

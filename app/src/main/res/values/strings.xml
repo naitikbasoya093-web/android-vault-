@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Android Vault</string>
+
+    <!-- AdMob App ID and Ad Unit IDs.
+         Note: Wallet banner, Categories native, Interstitial, and Rewarded still use Google demo test IDs until replaced. -->
+    <string name="admob_app_id">ca-app-pub-9532214753373612~6019014678</string>
+    <string name="admob_banner_home_id">ca-app-pub-9532214753373612/5233380762</string>
+    <string name="admob_banner_wallet_id">ca-app-pub-3940256099942544/9214589741</string>
+    <string name="admob_native_categories_id">ca-app-pub-3940256099942544/2247696110</string>
+    <string name="admob_interstitial_id">ca-app-pub-3940256099942544/1033173712</string>
+    <string name="admob_rewarded_id">ca-app-pub-3940256099942544/5224354917</string>
+
+    <string name="ad_badge_label">Ad</string>
+    <string name="ad_sponsored_label">Sponsored</string>
+    <string name="ad_privacy_summary">Ads appear only after unlocking and never access your encrypted documents or files.</string>
+</resources>
